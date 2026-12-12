@@ -4,6 +4,7 @@ A Survey-Weighted Reanalysis of Muscle-Strengthening Activity and 10-Year Mortal
 
 Comparing population-average and overlap-population estimates
 
+Weichen (Vincent) Feng · University of Waterloo
 Independent Biostatistics Research
 Public NHANES data linked through 2019
 

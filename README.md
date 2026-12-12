@@ -1,14 +1,28 @@
 # Estimands Matter
 
-An independent biostatistics research project examining baseline muscle-strengthening activity and 10-year all-cause mortality in NHANES 1999–2006, linked to the public 2019 mortality files. The analysis compares population-average (PATE) and overlap-population (PATO) associations using survey and propensity weights.
+**Weichen (Vincent) Feng** · University of Waterloo · Independent biostatistics project (2026)
 
-The complete-case sample contains 15,091 adults and 1,980 ten-year deaths. Both adjusted risk differences are close to zero, with intervals compatible with lower or higher mortality. The two weighting approaches describe different covariate distributions and produce different absolute risks. See [the research report](report/Estimands_Matter_Report.md), [the protocol](docs/PROTOCOL.md), and [the analysis plan](docs/ANALYSIS_PLAN.md).
+Do adults who strength-train regularly have lower ten-year mortality? In NHANES 1999–2006 linked to the 2019 death records, adults reporting at least 8 strength-training sessions in the previous 30 days had a ten-year mortality risk **4.24 percentage points lower** than those reporting fewer. After propensity weighting for age, sex, health, income, smoking, BMI and other activity, the gap shrank to **−0.17 points (95% CI −1.72 to 1.38)**.
 
-## Project motivation
+The project's main finding is about the weighting itself. Population-average (PATE) and overlap (PATO) weighting gave almost the same contrast, but they described different people: overlap weighting shifted the target toward younger, healthier adults, and both groups' absolute risk fell by more than two percentage points. Choosing a weighting method means choosing a target population.
 
-This project uses an established activity–mortality question to examine how weighting changes a statistical comparison. Survey weights describe how participants represent a population; propensity weights adjust measured differences between exposure groups and, with overlap weighting, change the population being described. Comparing the two targets makes these choices visible in the population profiles, balance diagnostics, effective sample sizes, and ten-year risks.
+![Ten-year mortality risk by weighting method](outputs/figures/marginal_risks.png)
 
-The goal is to compare these methods in a reproducible analysis, with code and tables that make the calculations inspectable. The analysis includes survey jackknife uncertainty with propensity-model refitting, a Cox benchmark, and sensitivity analyses. It reanalyzes a previously studied question using the definitions and models documented in this repository.
+| Weighting | Risk, ≥8 sessions | Risk, <8 sessions | Risk difference, points (95% CI) |
+| --- | --- | --- | --- |
+| Survey weights only | 5.55% | 9.79% | −4.24 (−5.39, −3.09) |
+| PATE | 8.72% | 8.89% | −0.17 (−1.72, 1.38) |
+| PATO | 6.41% | 6.45% | −0.04 (−1.06, 0.98) |
+
+15,091 complete-case adults and 1,980 deaths within 120 months. Confidence intervals come from a stratified survey jackknife with 117 replicates, refitting the propensity model in every replicate. The full write-up is in [the research report](report/Estimands_Matter_Report.md); see also [the protocol](docs/PROTOCOL.md) and [the analysis plan](docs/ANALYSIS_PLAN.md).
+
+## Limitations
+
+- Activity was reported once at baseline, so the analysis cannot speak to sustained training over ten years.
+- Adjustment covers measured covariates only; frailty, diet and health consciousness remain possible confounders.
+- Dropping participants with missing covariates (17% of eligible adults) narrows the population the estimates describe.
+
+These are adjusted associations. They do not show that strength training has no mortality benefit.
 
 ## Run the analysis
 
@@ -34,9 +48,5 @@ R packages: `survey`, `survival`, `foreign`, and `ggplot2`; `splines` and `stats
 - `docs/`, [VARIABLE_DICTIONARY.md](VARIABLE_DICTIONARY.md), and [MISSING_DATA_PLAN.md](MISSING_DATA_PLAN.md): study design, variable definitions, and interpretation limits.
 - [SOURCE_LOG.md](SOURCE_LOG.md): official data documentation and original methodological and clinical references.
 - `tests/`: separate design and outcome checks.
-
-## Interpretation
-
-These estimates describe adjusted associations with a baseline report of activity. PATE refers to the survey-weighted complete-case response domain; PATO further emphasizes covariate profiles with exposure overlap. Complete-case selection, exclusion of people reporting inability, broad behavioural measures, reverse causation, unmeasured confounding, and synthetic follow-up times limit interpretation. The analysis does not identify the effect of sustained training or establish that activity has no mortality benefit.
 
 The implemented analysis specification and file-integrity checks are described in [DESIGN_FREEZE.md](DESIGN_FREEZE.md).

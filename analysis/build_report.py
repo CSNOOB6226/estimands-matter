@@ -255,7 +255,7 @@ para(
 )
 para("Comparing population-average and overlap-population estimates", "ReportH2")
 para(
-    "Independent Biostatistics Research<br/>Public NHANES data linked through 2019",
+    "Weichen (Vincent) Feng · University of Waterloo<br/>Independent Biostatistics Research<br/>Public NHANES data linked through 2019",
     "ReportCaption",
 )
 sub("Abstract")
@@ -674,7 +674,7 @@ doc = SimpleDocTemplate(
     topMargin=42,
     bottomMargin=55,
     title="Estimands Matter",
-    author="",
+    author="Weichen (Vincent) Feng",
 )
 doc.build(story, onFirstPage=footer, onLaterPages=footer)
 (ROOT / "report/Estimands_Matter_Report.md").write_text("\n\n".join(md))
